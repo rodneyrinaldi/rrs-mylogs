@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:latest
+    container_name: mylogs_mongo
+    ports:
+      - "27017:27017"
+    environment:
+      # Credenciais do usuário root do MongoDB
+      MONGO_INITDB_ROOT_USERNAME: user_admin
+      MONGO_INITDB_ROOT_PASSWORD: secret_password
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      # O formato de array deve começar com CMD-SHELL para evitar o erro de validação.
+      test: ["CMD-SHELL", "mongosh --eval 'db.runCommand({ ping: 1 }).ok'"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+      start_period: 10s
+
+  api:
+    build: ./api
+    container_name: mylogs_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./api:/app
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      API_SECRET_KEY: admin_master_key_2025
+      DB_HOST: mongo
+      DB_PORT: 27017
+      MONGO_USER: user_admin
+      MONGO_PASS: secret_password 
+    restart: always
+
+volumes:
+  mongo_data:

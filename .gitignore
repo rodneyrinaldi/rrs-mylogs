@@ -1,0 +1,89 @@
+# ======================== #
+# PYTHON (Geral)           #
+# ======================== #
+
+# Ambientes virtuais (Mais comuns)
+venv/
+.venv/
+env/
+/bin/
+
+# Byte-code
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg
+*.egg-info
+.python-version
+
+# Arquivos de Teste, Cobertura e Documentação
+.coverage
+.tox/
+.pytest_cache/
+htmlcov/
+build/
+dist/
+
+# Logs e Arquivos de Runtime
+*.log
+*.sqlite3
+*.db
+.ropeproject/
+
+# Jupyter / IPython
+.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# Arquivos de Sistema Operacional (Windows, macOS, Linux)
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/ # Configurações do PyCharm/IntelliJ
+
+# ======================== #
+# DOCKER / ORQUESTRAÇÃO    #
+# ======================== #
+
+# Exclui imagens do Docker construídas e diretórios temporários
+.docker
+.dockerignore
+!docker-compose.yml # Geralmente queremos o compose, mas não seus arquivos gerados
+
+# ======================== #
+# MONGODB / DADOS          #
+# ======================== #
+
+# Volume de dados do MongoDB (o que é mapeado via docker-compose)
+# Geralmente onde fica o dbpath (ex: /data/db ou volumes/mongo-data)
+/volumes/
+/mongo-data/
+/data/db/
+/data/
+/db_data/
+
+# Diretórios de Backup (dumps)
+/mongo_dumps/
+/DbBackups/
+dump/
+
+# Arquivos de Bloqueio
+*.lock
+*.pid
+
+# ======================== #
+# SEGURANÇA / CREDENCIAIS  #
+# ======================== #
+
+# Variáveis de ambiente e credenciais
+.env
+.flaskenv
+secrets.json
+config.ini
+
+
+
+# MaxMind GeoIP Data
+GeoLite2-City.mmdb
